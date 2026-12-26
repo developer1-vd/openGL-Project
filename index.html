@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenGL Playground</title>
+<meta name="description" content="Write OpenGL code in the browser, with a live console and a bug finder.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1 15 14H1z' fill='%23ffb454'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>OpenGL Playground</h1>
+  <button id="run" class="primary" title="Ctrl+Enter or Cmd+Enter in the editor">Run</button>
+  <button id="stop" disabled>Stop</button>
+  <select id="examples" aria-label="Load an example"><option value="" selected hidden>Examples</option></select>
+  <label class="toggle"><input type="checkbox" id="bug-finder" checked> Bug finder</label>
+  <span id="status" role="status"></span>
+  <button id="share">Share link</button>
+</header>
+<main>
+  <section id="code" aria-label="Code">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="js">JavaScript</button>
+      <button role="tab" data-tab="vertex">Vertex shader</button>
+      <button role="tab" data-tab="fragment">Fragment shader</button>
+    </div>
+    <div id="editor">
+      <div class="gutter" aria-hidden="true"></div>
+      <div class="sheet">
+        <pre class="paint" aria-hidden="true"></pre>
+        <textarea spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
+      </div>
+    </div>
+  </section>
+  <section id="stage" aria-label="Output"><p id="placeholder">Press Run to draw here.</p></section>
+  <section id="tools" aria-label="Tools">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-panel="console" aria-selected="true">Console</button>
+      <button role="tab" data-panel="bugs" aria-selected="false">Bugs <span id="issue-count" class="count" hidden></span></button>
+      <button role="tab" data-panel="trace" aria-selected="false">Calls</button>
+      <button role="tab" data-panel="state" aria-selected="false">State</button>
+    </div>
+    <div id="panel-console" class="panel">
+      <div id="output" role="log" tabindex="0" aria-label="Console output"></div>
+      <form id="console-form">
+        <span aria-hidden="true">&gt;</span>
+        <input id="prompt" aria-label="Console command" placeholder="gl.getParameter(gl.VERSION)" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button type="button" id="clear">Clear</button>
+      </form>
+    </div>
+    <div id="panel-bugs" class="panel scroll" hidden>
+      <p id="no-issues" class="empty"></p>
+      <ul id="issues"></ul>
+    </div>
+    <div id="panel-trace" class="panel scroll" hidden>
+      <button id="capture" disabled>Capture next frame</button>
+      <div id="trace"></div>
+    </div>
+    <div id="panel-state" class="panel scroll" hidden>
+      <p class="empty">Read from the running program once a second.</p>
+      <dl id="state"></dl>
+    </div>
+  </section>
+</main>
+<script src="js/linter.js"></script>
+<script src="js/examples.js"></script>
+<script src="js/runtime.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
